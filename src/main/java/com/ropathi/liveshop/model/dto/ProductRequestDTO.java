@@ -10,6 +10,6 @@ public class ProductRequestDTO {
     @JsonProperty("code")
     private String codigo;
     @JsonProperty("price")
-    private Double precio;
+    private Integer precio;
     private String color;
 }

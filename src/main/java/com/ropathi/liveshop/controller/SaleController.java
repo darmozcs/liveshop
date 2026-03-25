@@ -40,4 +40,19 @@ public class SaleController {
     public void delete(@PathVariable Long id) {
         saleService.delete(id);
     }
+
+    @PostMapping("/start")
+    public SaleResponseDTO start(@RequestBody SaleRequestDTO dto) {
+        return saleService.start(dto);
+    }
+
+    @PostMapping("/{id}/buy")
+    public SaleResponseDTO createPurchase(@PathVariable Long id, @RequestBody SaleRequestDTO dto) {
+        return saleService.createPurchase(dto, id);
+    }
+
+    @PostMapping("/{id}/finish")
+    public SaleResponseDTO finish(@PathVariable Long id, @RequestBody SaleRequestDTO dto) {
+        return saleService.finish(dto, id);
+    }
 }

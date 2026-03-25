@@ -6,8 +6,7 @@ import com.ropathi.liveshop.model.entity.ProductEntity;
 import com.ropathi.liveshop.model.entity.PurchaseEntity;
 import com.ropathi.liveshop.model.entity.PurchaseProductEntity;
 import com.ropathi.liveshop.model.entity.SaleLiveEntity;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface SaleLiveMapping {
@@ -40,4 +39,12 @@ public interface SaleLiveMapping {
         product.setCodigo(dto.getCodigo());
         return product;
     }
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(source = "user", target = "user.id")
+    @Mapping(target = "purchases", ignore = true)
+    void update(@MappingTarget SaleLiveEntity entity, SaleRequestDTO dto);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updatePurchase(@MappingTarget PurchaseEntity entity, PurchaseRequestDTO dto);
 }

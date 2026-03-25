@@ -5,5 +5,5 @@ public enum PurchaseStatus {
     INFORMADA,
     PAGADA,
     ENTREGADA,
-    CANSELADA
+    CANCELADA
 }
